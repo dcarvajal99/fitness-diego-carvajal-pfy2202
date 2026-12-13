@@ -1,0 +1,1 @@
+import{G as e,K as t}from"./index-bSbC1gIC.js";var n=t(e(),1);function r(e){(0,n.useEffect)(()=>{document.title=e+` | Pulso Austral`},[e])}export{r as t};

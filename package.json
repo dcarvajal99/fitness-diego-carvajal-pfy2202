@@ -1,0 +1,71 @@
+{
+  "name": "fitness-diego-carvajal-pfy2202",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/revisar-publicacion.js",
+    "build:e2e": "vite build --mode e2e --outDir dist-e2e",
+    "preview": "vite preview",
+    "lint": "eslint . --max-warnings 0",
+    "test": "jest",
+    "test:cobertura": "jest --coverage",
+    "e2e:servidor": "npm run build:e2e && vite preview --mode e2e --outDir dist-e2e --port 4185 --strictPort",
+    "e2e:abrir": "cypress open",
+    "test:e2e": "start-server-and-test e2e:servidor http://localhost:4185/fitness-diego-carvajal-pfy2202/ \"cypress run\"",
+    "revisar": "npm run lint && npm run test:cobertura && npm run test:e2e",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist -m \"Publica el seguimiento de entrenamientos\" -u \"dcarvajal99 <eldiiewho@gmail.com>\""
+  },
+  "dependencies": {
+    "@apollo/client": "^4.3.8",
+    "@fontsource-variable/inter": "^5.3.0",
+    "graphql": "^16.15.0",
+    "msw": "2.15.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.4",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.16",
+    "@babel/preset-env": "^7.29.14",
+    "@babel/preset-react": "^7.29.7",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "babel-jest": "^30.5.2",
+    "cypress": "^15.21.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-cypress": "^7.2.0",
+    "eslint-plugin-jest": "^29.17.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "eslint-plugin-testing-library": "^7.16.3",
+    "gh-pages": "6.3.0",
+    "globals": "^17.15.0",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-fixed-jsdom": "^0.0.11",
+    "start-server-and-test": "^2.1.5",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.5"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  },
+  "overrides": {
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.9"
+  }
+}

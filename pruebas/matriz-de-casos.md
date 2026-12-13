@@ -56,7 +56,7 @@ Store externo con temporizadores simulados.
 
 ## C · Estados de una consulta REST (`pruebas/useConsulta.test.jsx`)
 
-`renderHook` con respuestas controladas por la prueba.
+`renderHook` contra el servidor MSW; un handler retiene cada petición hasta que la prueba la responde.
 
 | Caso | Comportamiento esperado |
 |---|---|
